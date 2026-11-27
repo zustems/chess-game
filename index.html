@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsideOutBoxed Chess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<h1>InsideOutBoxed Chess</h1>
+<div class="sub">Capture · Collect · Conquer — sparse rule set v0.1</div>
+
+<div class="layout">
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <h3>Turn</h3>
+      <div class="turn"><span class="dot" id="turnDot"></span><span id="turnLabel">White to move</span></div>
+      <div class="mode-pill" id="modePill">Select a piece</div>
+    </div>
+
+    <div class="card">
+      <h3>Resources (you: White)</h3>
+      <div class="res-row">
+        <div class="res gold"><div class="ico">🟡</div><div class="lbl">Gold</div><div class="val" id="rGold">0</div></div>
+        <div class="res intel"><div class="ico">🔵</div><div class="lbl">Intel</div><div class="val" id="rIntel">0</div></div>
+        <div class="res forge"><div class="ico">🔴</div><div class="lbl">Forge</div><div class="val" id="rForge">0</div></div>
+        <div class="res captive"><div class="ico">⛓️</div><div class="lbl">Captives</div><div class="val" id="rCaptive">0</div></div>
+      </div>
+      <div class="hint" style="margin-top:8px;">Enemy pool: 🟡<span id="eGold">0</span> 🔵<span id="eIntel">0</span> 🔴<span id="eForge">0</span> ⛓️<span id="eCaptive">0</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Actions</h3>
+      <div class="btns" id="actions">
+        <button id="btnGold" disabled><span class="k">🟡</span> Promote a Pawn → Queen (1 Gold)</button>
+        <button id="btnIntel" disabled><span class="k">🔵</span> Intel: free 1-square step (1 Intel)</button>
+        <button id="btnForge" disabled><span class="k">🔴</span> Forge: upgrade a piece (1 Forge)</button>
+        <button id="btnSpawn" disabled><span class="k">⛓️</span> Spawn Pawn in back rows (2 Captives)</button>
+        <button id="btnCancel" class="ghost" style="display:none;"><span class="k">✖</span> Cancel Action</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Log</h3>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="card">
+      <h3>Controls</h3>
+      <div class="btns">
+        <button id="btnNew" class="primary"><span class="k">↻</span> New Game</button>
+        <button id="btnUndo" class="ghost"><span class="k">↶</span> Undo Last Move</button>
+      </div>
+      <div class="hint" style="margin-top:10px;">
+        <b>Land on a node</b> to collect it. <b>Capture</b> to bank a captive.
+        Spends are optional, one per turn, after your move.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
